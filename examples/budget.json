@@ -1,0 +1,9 @@
+{
+  "team": {"tokens": 100000, "usd": "0.50"},
+  "models": {"sample": {"input": 200, "cached": 50, "output": 800}},
+  "agents": {
+    "Planner": {"tokens": 25000, "usd": "0.10"},
+    "Builder": {"tokens": 55000, "usd": "0.27"},
+    "Reviewer": {"tokens": 20000, "usd": "0.08"}
+  }
+}
