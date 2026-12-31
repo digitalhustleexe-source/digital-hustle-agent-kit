@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Kit — Token budget lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 40px;max-width:1280px;background:#090e17;color:#f2f6ff;font:16px system-ui,sans-serif;--mint:#6ff1d6;--dim:#adbbd0;--line:#293649}
+nav,footer,.row,.total{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid var(--line)}nav strong{letter-spacing:2px;font: bold 15px monospace}i{display:inline-block;width:19px;height:15px;border:solid var(--mint);border-width:0 6px;transform:skew(-25deg);margin-right:9px}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+header{position:relative;padding:44px 0 26px;overflow:hidden}svg{position:absolute;right:0;top:0;width:33%;height:100%}h1{font-size:clamp(36px,5.4vw,73px);line-height:1.05;letter-spacing:-.06em;margin:12px 0}p{color:var(--dim);line-height:1.6;margin:10px 0}small,label,summary{font:13px monospace;color:var(--dim)}small{letter-spacing:1.4px;color:var(--mint)}
+.panel,article{border:1px solid var(--line);background:#111b29;border-radius:16px;padding:24px}.panel{background:linear-gradient(110deg,#152839,#101728);margin:20px 0}.total{display:grid;grid-template-columns:1fr 1fr auto}.total b{display:block;font:600 clamp(26px,3.3vw,44px) system-ui;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:8px;overflow:hidden;background:#304055;display:flex;margin:12px 0 16px}.bar span{transition:width .2s}button,.file{cursor:pointer;background:#182537;border:1px solid #3c5069;border-radius:8px;color:white;padding:10px 14px;font:600 14px system-ui}button:hover,.file:hover{border-color:var(--mint)}button.primary{background:var(--mint);color:#092124}button:disabled{opacity:.45;cursor:default}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:16px;margin:16px 0}article h2{margin:0;font-size:19px;overflow-wrap:anywhere}article b{font-size:26px}article label{display:block;margin:15px 0 4px}input[type=range]{width:100%;margin:9px 0}input[type=number]{width:105px;padding:7px;border:1px solid #536580;border-radius:6px;background:#0a1321;color:white;font:16px monospace}output{color:white}details{margin:12px 0}summary{cursor:pointer;padding:8px 0}.flag{color:var(--mint);font:bold 14px monospace;letter-spacing:1px}.bad{color:#ffab83}footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}code{overflow-wrap:anywhere}#error{color:#ffab83}.limits{display:flex;flex-wrap:wrap;gap:12px}.limits label{display:grid;gap:5px}#mode{font-size:14px}
+@media(max-width:760px){svg{display:none}.total{grid-template-columns:1fr 1fr}.total .flag{grid-column:1/-1}header{padding:28px 0 15px}.panel,article{padding:18px}nav strong{font-size:13px}.row{gap:9px}}
+</style>
+<nav><strong><i></i> DIGITAL HUSTLE / AGENT KIT</strong><a href="https://github.com/digitalhustleexe-source/digital-hustle-agent-kit">GitHub ↗</a></nav>
+<header><small>01 &nbsp; / &nbsp; BUDGET LAB</small><h1>Where do tokens go?</h1><p>Adjust a run, find the agent over budget, or inspect your local report.</p>
+<svg viewBox="-190 -115 380 230" aria-hidden="true"><defs><linearGradient id="wave"><stop stop-color="#9977ff"/><stop offset="1" stop-color="#62f9d2"/></linearGradient></defs><g id="orbit" fill="none" stroke="url(#wave)" transform="scale(1 .62)"></g></svg></header>
+<div class="row"><div class="row"><button id="reset">Reset sample</button><button id="spike">Simulate spike</button></div><button id="open" class="primary">Open local report ↑</button><input type="file" hidden id="file" accept=".json"></div>
+<p id="error" role="alert"></p>
+<section class="panel"><div class="total" aria-live="polite"><div><small>TEAM TOKENS</small><b id="tokens"></b></div><div><small>EST. TOKEN COST</small><b id="cost"></b></div><div id="status" class="flag"></div></div>
+<div class="bar" id="meter"></div><div class="row"><div id="mode"></div><div class="limits" id="limits"><label>Token cap<input id="max" type="number" min="0" max="10000000" value="100000"></label><label>USD cap<input id="usd" type="number" min="0" max="1000" step=".001" value=".50"></label></div></div></section>
+<div id="cards"></div>
+<p id="note">Sample rates per million tokens · $2 input / $0.50 cached / $8 output. The bar shows each agent’s share of the token limit.</p>
+<details><summary>How to inspect a real run</summary><p>From the repository, run <code>python3 budget.py examples/budget.json examples/usage.jsonl &gt; report.json</code>. Replace the examples with your policy and ledger. Choose Open local report to view the result. Files stay in your browser. <a href="https://github.com/digitalhustleexe-source/digital-hustle-agent-kit/blob/main/examples/budget.md">Recording guide ↗</a></p></details>
+<footer><span>MIT · No API key · No file uploads</span><a href="https://github.com/digitalhustleexe-source/digital-hustle-agent-kit/issues">Share feedback ↗</a></footer>
+<script src="lab.js"></script></html>

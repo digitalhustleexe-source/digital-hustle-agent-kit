@@ -1,14 +1,20 @@
 ![Digital Hustle Agent Kit • Scope checks for coding agents](banner.svg)
 
-# Agent Kit · Scope Gate
+# Agent Kit · Scope and budget checks
 
-[Quick start](#quick-start) · [Codex walkthrough](examples/codex.md) · [GitHub Actions](examples/scope.yml) · [MIT](LICENSE)
+[Token budgets](examples/budget.md) · [Quick start](#quick-start) · [Codex walkthrough](examples/codex.md) · [GitHub Actions](examples/scope.yml) · [MIT](LICENSE)
 
 You asked a coding agent to fix a shopping cart. Its patch also edits the deployment workflow. **Would you catch that before merging?**
 
 Scope Gate checks changed Git paths against a task's allowed files, review rules and file count limit. Run it before staging, on the index, or between two commits. It works offline with Codex and other coding agents.
 
 **Python 3.10+ · Git 2.31+ · No API key · No third-party packages · No telemetry**
+
+## Track spending across agents
+
+Run `python3 budget.py examples/budget.json examples/usage.jsonl` from the project directory. The included synthetic run has 83,000 tokens across three agents and costs an estimated $0.259 with sample rates. Redirect stdout to a JSON file and open it in the [local budget lab](demo/index.html) by opening demo/index.html after cloning. Use **Simulate spike** to see one agent exceed its limit while the team stays under budget.
+
+The [integration guide](examples/budget.md) covers usage logging, pricing, exit codes and limitations. The checker can stop subsequent steps when your runner respects its exit status. It does not access your subscription or change billing settings.
 
 ## Quick start
 

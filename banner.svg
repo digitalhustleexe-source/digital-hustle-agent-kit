@@ -7,8 +7,8 @@
 <g fill="#72ffe1" font-family="monospace" font-size="18" letter-spacing="3">
 <text x="60" y="70">DIGITAL HUSTLE  /  001</text>
 <text x="55" y="190" font-family="sans-serif" font-size="92" font-weight="800" letter-spacing="-4" fill="#f3f6ff">Agent Kit</text>
-<text x="60" y="258" fill="#c6d1ed" letter-spacing="1" font-size="23">Scope checks for coding agents</text>
-<text x="1015" y="306">v0.2.0</text></g>
+<text x="60" y="258" fill="#c6d1ed" letter-spacing="1" font-size="23">Scope and budgets for coding agents</text>
+<text x="1015" y="306">v0.3.0</text></g>
 <g fill="none" stroke="url(#wave)" stroke-width="2" transform="translate(890 165)">
 <ellipse rx='205' ry='65' transform='scale(1 .68) rotate(0)'/>
 <ellipse rx='205' ry='65' transform='scale(1 .68) rotate(5)'/>
