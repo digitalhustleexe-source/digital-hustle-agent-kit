@@ -1,0 +1,5 @@
+{
+  "allow": ["src/*", "tests/*", "docs/*", "README.md", ".github/*"],
+  "review": [".github/*", "src/auth/*", "*/.env*"],
+  "max_files": 8
+}
