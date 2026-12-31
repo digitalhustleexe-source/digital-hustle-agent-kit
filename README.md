@@ -2,7 +2,7 @@
 
 # Agent Kit · Scope and budget checks
 
-[Token budgets](examples/budget.md) · [Quick start](#quick-start) · [Codex walkthrough](examples/codex.md) · [GitHub Actions](examples/scope.yml) · [MIT](LICENSE)
+[**Live demo ↗**](https://digital-hustle-agent-kit.netlify.app/) · [Join the pilot](https://github.com/digitalhustleexe-source/digital-hustle-agent-kit/issues/1) · [Token budgets](examples/budget.md) · [Quick start](#quick-start) · [Codex walkthrough](examples/codex.md) · [GitHub Actions](examples/scope.yml) · [MIT](LICENSE)
 
 You asked a coding agent to fix a shopping cart. Its patch also edits the deployment workflow. **Would you catch that before merging?**
 
@@ -86,3 +86,7 @@ This tool only checks path names. It cannot judge the contents of an allowed fil
 Run `python3 -m unittest -v` on Linux or macOS. Include a small synthetic fixture and expected decision with any rule change. Good first contributions include Windows filename fixtures and a Markdown report renderer. Keep the runtime dependency-free. Never attach credentials or private diffs.
 
 MIT · Independent community project by Digital Hustle.
+
+## First field test
+
+Try one real code change. Run Scope Gate with the policy you intended before you inspect the diff. Did it find something unexpected or flag a harmless edit? [Report one observation](https://github.com/digitalhustleexe-source/digital-hustle-agent-kit/issues/1). A sanitized example is enough. You can also [try the budget lab](https://digital-hustle-agent-kit.netlify.app/) without installing anything.
