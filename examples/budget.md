@@ -25,3 +25,13 @@ python3 -I budget.py examples/budget.json examples/usage.jsonl
 Expected sample result is PASS, 83,000 tokens and $0.259. Cached input is already part of input and reasoning is included in output. Omitted cache details assume zero hits. One ledger defines one budget period. This estimates token charges only. Storage, tools, discounts and subscription quotas are outside its scope.
 
 Run the command between steps in your orchestrator. Only schedule the next step on exit 0. Exit 1 means a cap was exceeded, 2 means invalid data (including an unknown model, duplicate ID or empty file). Equality passes. The check cannot interrupt an in-flight request or prevent concurrent spending.
+
+### Check a report before sharing it
+
+Run this from the repository root to generate a small local report.
+
+```sh
+python3 -I budget.py examples/budget.json examples/usage.jsonl > report.json
+```
+
+Open `demo/index.html` and choose **Open local report**. Import the JSON summary, not the JSONL ledger. An **INVALID REPORT** message means the lab could not read a consistent summary. Regenerate it from the original ledger. The lab checks counters, cost totals and the decision against the listed overages. It cannot verify prices or limits without the original configuration. Reports can contain private agent names, so review them before sharing.
