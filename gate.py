@@ -69,7 +69,22 @@ def changes(base, head=None, *, worktree=False, staged=False):
     return start, end, sorted(paths)
 
 
-def assess(paths, policy):
+def change_sources(base):
+    """Classify changes in the index and working tree."""
+    start = resolve(base)
+    flags = ("--no-ext-diff", "--no-textconv", "--no-renames",
+             "--ignore-submodules=none", "--no-relative", "--name-only", "-z")
+    staged = names(git("diff", *flags, "--cached", start, "--"))
+    unstaged = names(git("diff", *flags, "--"))
+    root = git("rev-parse", "--show-toplevel").rstrip(b"\n")
+    unstaged.update(names(git("-C", root.decode("utf8", "surrogateescape"),
+                              "ls-files", "--others", "--exclude-standard", "-z")))
+    return {path: ("both" if path in staged and path in unstaged else
+                   "staged" if path in staged else "unstaged")
+            for path in staged | unstaged}
+
+
+def assess(paths, policy, sources=None):
     validate(policy)
     paths = sorted(set(paths))
     findings = []
@@ -80,7 +95,10 @@ def assess(paths, policy):
             reason = "protected path"
         else:
             continue
-        findings.append(dict(path=path, reason=reason))
+        finding = dict(path=path, reason=reason)
+        if sources is not None and path in sources:
+            finding["change_source"] = sources[path]
+        findings.append(finding)
     over = len(paths) > policy["max_files"]
     return dict(decision="REVIEW" if findings or over else "PASS",
                 files=len(paths), limit=policy["max_files"], over_limit=over,
@@ -97,7 +115,11 @@ def main():
     mode.add_argument("--worktree", action="store_true", help="include local edits and new files")
     mode.add_argument("--staged", action="store_true", help="compare against the Git index")
     parser.add_argument("--json", action="store_true", help="write JSON to stdout")
+    parser.add_argument("--provenance", action="store_true",
+                        help="annotate worktree findings with staged/unstaged origin")
     args = parser.parse_args()
+    if args.provenance and not args.worktree:
+        parser.error("--provenance requires --worktree")
     if args.demo and args.base:
         parser.error("--demo does not accept revisions")
     if (args.staged or args.worktree) and args.head:
@@ -113,7 +135,8 @@ def main():
         else:
             base, head, paths = changes(args.base or "HEAD", args.head,
                                         worktree=args.worktree, staged=args.staged)
-        report = dict(base=base, head=head, **assess(paths, policy))
+        sources = change_sources(args.base or "HEAD") if args.provenance else None
+        report = dict(base=base, head=head, **assess(paths, policy, sources))
     except subprocess.CalledProcessError:
         print("Cannot evaluate change. Check the Git repository and revisions.", file=sys.stderr)
         return 2
@@ -127,7 +150,8 @@ def main():
         if report["over_limit"]:
             print("  File budget exceeded")
         for item in report["findings"]:
-            print("  ", item["reason"], ascii(item["path"]))
+            print("  ", item["reason"], ascii(item["path"]),
+                  f"[{item['change_source']}]" if "change_source" in item else "")
     return int(report["decision"] == "REVIEW")
 
 
