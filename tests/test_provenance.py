@@ -30,6 +30,7 @@ class ProvenanceTests(unittest.TestCase):
             "allow": ["manifest", "untracked"], "review": ["manifest", "untracked"],
             "max_files": 3
         }))
+        (self.repo / ".git/info/exclude").write_text("policy.json\\n")
         self.base = run("git", "rev-parse", "HEAD", cwd=self.repo).stdout.strip()
 
     def check(self, expected, paths=1):
