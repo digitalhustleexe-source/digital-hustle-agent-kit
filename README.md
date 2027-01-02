@@ -49,7 +49,7 @@ python3 -I "$kit/gate.py" "$base" --worktree --policy "$kit/scope.json"
 | `BASE HEAD` | Net changes between two snapshots, including deletions |
 | `--demo` | Three sample paths. Works outside a Git repo |
 
-Local modes default to HEAD as the base. For a branch review, pass `"$(git merge-base origin/main HEAD)" HEAD`. Add `--json` for machine-readable output with the resolved base, comparison target, counts and findings. File names can be sensitive. Review reports before sharing.
+Local modes default to HEAD as the base. For a branch review, pass `"$(git merge-base origin/main HEAD)" HEAD`. Add `--json` for machine-readable output with the resolved base, comparison target, counts and findings. For local `--worktree` reviews, add `--provenance` to annotate flagged findings with `change_source` (`staged`, `unstaged`, or `both`). This is opt-in and does not change decisions, exit codes, or default JSON. The label describes where differences occur, not which version is safe. A path staged and subsequently reverted in the working tree is labeled `both`. File names can be sensitive. Review reports before sharing.
 
 | Exit | Decision | Next step |
 |---|---|---|
